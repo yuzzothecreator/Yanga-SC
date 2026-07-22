@@ -1,3 +1,7 @@
+"use client";
+
+import Image from "next/image";
+
 export function YangaLogo({
   className = "h-10 w-10",
   glow = false,
@@ -10,32 +14,57 @@ export function YangaLogo({
       {glow && (
         <span
           aria-hidden
-          className="absolute inset-0 rounded-full bg-yanga-gold/40 blur-md"
+          className="absolute inset-0 rounded-full bg-yanga-gold/35 blur-md"
         />
       )}
-      <svg
-        viewBox="0 0 80 80"
-        className="relative h-full w-full drop-shadow-[0_0_10px_rgba(255,209,0,0.45)]"
-        aria-hidden
+      <Image
+        src="/images/logos/clubs/yanga.png"
+        alt="Young Africans SC emblem"
+        fill
+        sizes="48px"
+        className="relative object-contain drop-shadow-[0_0_10px_rgba(255,209,0,0.35)]"
+        priority
+      />
+    </div>
+  );
+}
+
+export function ClubLogo({
+  name,
+  src,
+  size = 40,
+  className = "",
+}: {
+  name: string;
+  src?: string;
+  size?: number;
+  className?: string;
+}) {
+  if (!src) {
+    return (
+      <div
+        className={`flex items-center justify-center rounded-full bg-yanga-green font-display text-yanga-gold ${className}`}
+        style={{ width: size, height: size, fontSize: size * 0.32 }}
+        title={name}
       >
-        <circle cx="40" cy="40" r="38" fill="#0B4F26" stroke="#FFD100" strokeWidth="3" />
-        <circle cx="40" cy="40" r="28" fill="#006B3C" stroke="#FFD100" strokeWidth="1.5" />
-        <path
-          d="M40 18 L46 34 H62 L50 44 L55 60 L40 50 L25 60 L30 44 L18 34 H34 Z"
-          fill="#FFD100"
-        />
-        <text
-          x="40"
-          y="72"
-          textAnchor="middle"
-          fill="#FFD100"
-          fontSize="7"
-          fontFamily="Bebas Neue, sans-serif"
-          letterSpacing="1"
-        >
-          YSC
-        </text>
-      </svg>
+        {name.slice(0, 3).toUpperCase()}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative shrink-0 overflow-hidden rounded-full bg-white ${className}`}
+      style={{ width: size, height: size }}
+      title={name}
+    >
+      <Image
+        src={src}
+        alt={`${name} logo`}
+        fill
+        sizes={`${size}px`}
+        className="object-contain p-1"
+      />
     </div>
   );
 }

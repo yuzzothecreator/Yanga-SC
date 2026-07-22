@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { YangaLogo } from "@/components/YangaLogo";
+import { sponsorLogos } from "@/data/logos";
 import { useLanguage } from "@/context/LanguageContext";
-
-const sponsors = ["GSM Group", "SportPesa", "Azam Media", "CRDB Bank", "Vodacom"];
 
 function SocialIcon({ label, path }: { label: string; path: string }) {
   return (
@@ -49,13 +49,20 @@ export function Footer() {
           <p className="mb-6 text-center text-xs font-bold uppercase tracking-[0.3em] text-white/40">
             {t.footer.sponsors}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-            {sponsors.map((name) => (
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+            {sponsorLogos.map((sponsor) => (
               <div
-                key={name}
-                className="rounded border border-white/10 bg-white/5 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white/70 transition hover:border-yanga-gold/40 hover:text-yanga-gold"
+                key={sponsor.id}
+                title={sponsor.name}
+                className="flex h-14 w-[7.5rem] items-center justify-center rounded border border-white/10 bg-white px-3 py-2 transition hover:border-yanga-gold/50 sm:h-16 sm:w-36"
               >
-                {name}
+                <Image
+                  src={sponsor.src}
+                  alt={`${sponsor.name} logo`}
+                  width={120}
+                  height={48}
+                  className="max-h-9 w-auto object-contain sm:max-h-10"
+                />
               </div>
             ))}
           </div>

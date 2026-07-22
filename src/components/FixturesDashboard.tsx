@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Calendar, MapPin, Ticket, ChevronDown, ChevronUp, Trophy } from "lucide-react";
+import { ClubLogo } from "@/components/YangaLogo";
 import { upcomingMatches, recentResults } from "@/data/matches";
+import { getClubLogo } from "@/data/logos";
 import { seasonMeta, standings } from "@/data/standings";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
@@ -85,8 +87,12 @@ export function FixturesDashboard() {
                 </div>
                 <div className="flex items-center justify-between gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1 text-center">
-                    <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-yanga-green font-display text-sm text-yanga-gold sm:h-12 sm:w-12 sm:text-lg">
-                      {match.homeShort}
+                    <div className="mx-auto mb-2 flex justify-center">
+                      <ClubLogo
+                        name={match.home}
+                        src={getClubLogo(match.home) ?? getClubLogo(match.homeShort)}
+                        size={48}
+                      />
                     </div>
                     <p className="truncate text-xs font-bold sm:text-sm">{match.home}</p>
                   </div>
@@ -97,8 +103,12 @@ export function FixturesDashboard() {
                     </p>
                   </div>
                   <div className="min-w-0 flex-1 text-center">
-                    <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-yanga-charcoal font-display text-sm text-white sm:h-12 sm:w-12 sm:text-lg">
-                      {match.awayShort}
+                    <div className="mx-auto mb-2 flex justify-center">
+                      <ClubLogo
+                        name={match.away}
+                        src={getClubLogo(match.away) ?? getClubLogo(match.awayShort)}
+                        size={48}
+                      />
                     </div>
                     <p className="truncate text-xs font-bold sm:text-sm">{match.away}</p>
                   </div>
@@ -146,8 +156,14 @@ export function FixturesDashboard() {
                     className="flex w-full flex-col gap-3 p-4 text-left sm:flex-row sm:items-center sm:justify-between sm:p-5"
                     onClick={() => setExpanded(isOpen ? null : result.id)}
                   >
-                    <div className="flex flex-1 items-center justify-between gap-2 sm:justify-start sm:gap-6">
-                      <div className="min-w-0 flex-1 text-right sm:text-left">
+                    <div className="flex flex-1 items-center justify-between gap-2 sm:justify-start sm:gap-4">
+                      <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:justify-start sm:gap-3">
+                        <ClubLogo
+                          name={result.home}
+                          src={getClubLogo(result.home) ?? getClubLogo(result.homeShort)}
+                          size={32}
+                          className="hidden sm:block"
+                        />
                         <p className="truncate text-sm font-bold sm:text-base">{result.home}</p>
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5 font-display text-2xl sm:gap-2 sm:text-3xl">
@@ -155,8 +171,14 @@ export function FixturesDashboard() {
                         <span className="text-yanga-muted">–</span>
                         <span>{result.awayScore}</span>
                       </div>
-                      <div className="min-w-0 flex-1">
+                      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
                         <p className="truncate text-sm font-bold sm:text-base">{result.away}</p>
+                        <ClubLogo
+                          name={result.away}
+                          src={getClubLogo(result.away) ?? getClubLogo(result.awayShort)}
+                          size={32}
+                          className="hidden sm:block"
+                        />
                       </div>
                     </div>
                     <div className="flex items-center justify-between gap-3 sm:justify-end">
@@ -286,12 +308,21 @@ export function FixturesDashboard() {
                         </span>
                       </td>
                       <td className="px-2 py-2.5 text-xs sm:px-3 sm:py-3 sm:text-sm">
-                        {row.club}
-                        {row.isYanga && (
-                          <span className="ml-2 rounded bg-yanga-green px-1.5 py-0.5 text-[9px] font-bold uppercase text-yanga-gold">
-                            C
+                        <span className="inline-flex items-center gap-2.5">
+                          <ClubLogo
+                            name={row.club}
+                            src={getClubLogo(row.club) ?? getClubLogo(row.short)}
+                            size={28}
+                          />
+                          <span className="inline-flex items-center gap-1.5">
+                            {row.club}
+                            {row.isYanga && (
+                              <span className="rounded bg-yanga-green px-1.5 py-0.5 text-[9px] font-bold uppercase text-yanga-gold">
+                                C
+                              </span>
+                            )}
                           </span>
-                        )}
+                        </span>
                       </td>
                       <td className="px-2 py-2.5 sm:px-3">{row.gp}</td>
                       <td className="px-2 py-2.5 sm:px-3">{row.w}</td>

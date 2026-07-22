@@ -8,6 +8,7 @@ import {
   venues,
   youthSchedule,
 } from "@/data/youthCup";
+import { partnerLogos } from "@/data/logos";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
@@ -118,6 +119,27 @@ export function YouthCup() {
               />
             </div>
             <div className="relative">
+              <div className="mb-4 flex items-center gap-3">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white p-1.5 sm:h-16 sm:w-16">
+                  <Image
+                    src={partnerLogos.yanga}
+                    alt="Yanga SC crest"
+                    width={56}
+                    height={56}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <span className="font-display text-xl text-yanga-gold">×</span>
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white p-1.5 sm:h-16 sm:w-16">
+                  <Image
+                    src={partnerLogos.sevilla}
+                    alt="Sevilla FC crest"
+                    width={56}
+                    height={56}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              </div>
               <Award className="mb-3 h-6 w-6 text-yanga-gold" />
               <p className="text-xs font-bold uppercase tracking-wider text-white/50">
                 {t.youthCup.partners} · {partnership.signed}
