@@ -59,12 +59,12 @@ export const membershipTiers: MembershipTier[] = [
   },
 ];
 
-/** Retail prices reflective of typical Tanzanian club merch TSh bands */
+/** Official 2025/26 Yanga SC GSM kits (SportPesa front-of-shirt) */
 export const shopItems: ShopItem[] = [
   {
     id: "shop1",
-    name: "2025/26 Green Home Kit",
-    category: "Jersey",
+    name: "2025/26 Home Kit · Green",
+    category: "Official Kit",
     priceTsh: 85000,
     priceUsd: 33,
     tag: "Champions Edition",
@@ -72,20 +72,21 @@ export const shopItems: ShopItem[] = [
   },
   {
     id: "shop2",
-    name: "2025/26 Yellow Away Kit",
-    category: "Jersey",
+    name: "2025/26 Away Kit · Yellow",
+    category: "Official Kit",
     priceTsh: 85000,
     priceUsd: 33,
-    tag: "New",
+    tag: "90th Anniversary",
     image: "/images/shop/away-kit.jpg",
   },
   {
     id: "shop3",
-    name: "Wananchi Training Tee",
-    category: "Apparel",
-    priceTsh: 35000,
-    priceUsd: 14,
-    image: "/images/shop/training.jpg",
+    name: "2025/26 Third Kit · Navy",
+    category: "Official Kit",
+    priceTsh: 85000,
+    priceUsd: 33,
+    tag: "New",
+    image: "/images/shop/third-kit.jpg",
   },
   {
     id: "shop4",

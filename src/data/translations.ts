@@ -101,6 +101,7 @@ export const translations = {
       watch: "Watch Highlights",
       readMore: "Read More",
       videoTitle: "Match Highlights & Press Conferences",
+      videoCredit: "Broadcast highlights via Azam TV",
     },
     footer: {
       about:
@@ -239,6 +240,7 @@ export const translations = {
       watch: "Tazama Makala",
       readMore: "Soma Zaidi",
       videoTitle: "Makala ya Mechi na Mikutano ya Waandishi",
+      videoCredit: "Makala ya matangazo kupitia Azam TV",
     },
     footer: {
       about:

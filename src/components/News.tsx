@@ -81,7 +81,10 @@ export function News() {
               <h3 className="mt-3 font-display text-2xl sm:text-3xl md:text-4xl">
                 {t.news.videoTitle}
               </h3>
-              <p className="mt-3 text-sm text-white/65">{highlightVideo.title}</p>
+              <p className="mt-3 text-sm text-white/65">
+                {locale === "sw" ? highlightVideo.titleSw : highlightVideo.title}
+              </p>
+              <p className="mt-2 text-xs text-white/45">{t.news.videoCredit}</p>
               <a
                 href={`https://www.youtube.com/watch?v=${highlightVideo.youtubeId}`}
                 target="_blank"
@@ -91,6 +94,28 @@ export function News() {
                 <Play className="h-4 w-4 fill-current" />
                 {t.news.watch}
               </a>
+              <a
+                href={highlightVideo.channelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 text-xs font-semibold text-yanga-gold/80 underline-offset-4 hover:text-yanga-gold hover:underline"
+              >
+                {highlightVideo.channel} →
+              </a>
+              <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                {highlightVideo.related.map((clip) => (
+                  <li key={clip.youtubeId}>
+                    <a
+                      href={`https://www.youtube.com/watch?v=${clip.youtubeId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-white/60 transition hover:text-yanga-gold"
+                    >
+                      {clip.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="relative aspect-video w-full lg:col-span-3">
               <iframe

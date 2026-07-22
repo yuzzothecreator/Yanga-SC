@@ -108,15 +108,21 @@ export function FanZone() {
               key={item.id}
               className="group overflow-hidden border border-yanga-green/15 bg-white transition hover:-translate-y-1 hover:border-yanga-gold/40 hover:shadow-lg"
             >
-              <div className="relative h-44 overflow-hidden sm:h-48">
+              <div className="relative h-52 overflow-hidden bg-[#f3f5f2] sm:h-56">
                 <Image
                   src={item.image}
                   alt={item.name}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className={`transition duration-500 group-hover:scale-105 ${
+                    item.category === "Official Kit"
+                      ? "object-contain p-3"
+                      : "object-cover"
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                {item.category !== "Official Kit" && (
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                )}
                 {item.tag && (
                   <span className="absolute left-3 top-3 rounded bg-yanga-gold px-2 py-1 text-[10px] font-bold uppercase text-yanga-black">
                     {item.tag}

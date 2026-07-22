@@ -73,7 +73,20 @@ export const newsItems: NewsItem[] = [
 ];
 
 export const highlightVideo = {
-  title: "Yanga SC — NBC Premier League Champions 2025/26 Highlights",
-  /** Official-style placeholder embed; replace with club YouTube ID when published */
-  youtubeId: "jNQXAC9IVRw",
+  title: "JKT Tanzania 0–3 Yanga SC | Title-clinching highlights | 30 Jun 2026",
+  titleSw: "JKT Tanzania 0–3 Yanga SC | Makala ya ubingwa | 30 Juni 2026",
+  channel: "Azam TV",
+  channelUrl: "https://www.youtube.com/@azamtvtz",
+  /** Real Azam TV broadcast highlights — NBC PL title clincher */
+  youtubeId: "G5GkNTdv_xY",
+  related: [
+    {
+      youtubeId: "zXHbdz4goP8",
+      title: "Yanga SC 3–0 TRA United | Highlights | 27 Jun 2026",
+    },
+    {
+      youtubeId: "O8OCcPiGoQg",
+      title: "Yanga SC 3–0 Singida BS | Highlights | 22 May 2026",
+    },
+  ],
 };

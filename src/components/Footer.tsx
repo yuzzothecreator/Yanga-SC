@@ -6,10 +6,20 @@ import { YangaLogo } from "@/components/YangaLogo";
 import { sponsorLogos } from "@/data/logos";
 import { useLanguage } from "@/context/LanguageContext";
 
-function SocialIcon({ label, path }: { label: string; path: string }) {
+function SocialIcon({
+  label,
+  path,
+  href,
+}: {
+  label: string;
+  path: string;
+  href: string;
+}) {
   return (
     <a
-      href="#"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       className="btn-press flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 hover:border-yanga-gold hover:text-yanga-gold"
       aria-label={label}
     >
@@ -23,18 +33,22 @@ function SocialIcon({ label, path }: { label: string; path: string }) {
 const socials = [
   {
     label: "Facebook",
+    href: "https://www.facebook.com/yangasc1935/",
     path: "M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v8h4v-8h3l1-4h-4V9c0-.6.4-1 1-1z",
   },
   {
     label: "Instagram",
+    href: "https://www.instagram.com/yangasc/",
     path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z",
   },
   {
     label: "X",
+    href: "https://x.com/yangasc",
     path: "M18.244 2H21l-6.54 7.47L22 22h-6.91l-4.54-5.94L5.4 22H2.64l6.99-7.99L2 2h7.09l4.1 5.45L18.244 2zm-1.21 18h1.72L7.07 3.94H5.23L17.034 20z",
   },
   {
     label: "YouTube",
+    href: "https://www.youtube.com/watch?v=G5GkNTdv_xY",
     path: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z",
   },
 ];
