@@ -14,7 +14,7 @@ export interface ShopItem {
   priceTsh: number;
   priceUsd: number;
   tag?: string;
-  color: string;
+  image: string;
 }
 
 export const membershipTiers: MembershipTier[] = [
@@ -24,10 +24,10 @@ export const membershipTiers: MembershipTier[] = [
     priceTsh: 50000,
     priceUsd: 20,
     benefits: [
-      "Official membership card",
-      "10% shop discount",
-      "Priority newsletter",
-      "Access to Fan Zone events",
+      "Official Wananchi membership card",
+      "10% official shop discount",
+      "Priority matchday newsletter",
+      "Access to Fan Zone community events",
     ],
   },
   {
@@ -38,10 +38,10 @@ export const membershipTiers: MembershipTier[] = [
     featured: true,
     benefits: [
       "All Standard benefits",
-      "Reserved seating offers",
-      "Meet & greet lottery",
+      "Reserved seating offers at Mkapa",
+      "Meet & greet lottery with first team",
       "Exclusive Gold scarf",
-      "Away-day travel alerts",
+      "Away-day travel alerts (EAT)",
     ],
   },
   {
@@ -51,7 +51,7 @@ export const membershipTiers: MembershipTier[] = [
     priceUsd: 175,
     benefits: [
       "All Gold benefits",
-      "VIP hospitality lounge",
+      "VIP hospitality lounge access",
       "Season ticket discount",
       "Player training open day",
       "Signed commemorative kit",
@@ -59,6 +59,7 @@ export const membershipTiers: MembershipTier[] = [
   },
 ];
 
+/** Retail prices reflective of typical Tanzanian club merch TSh bands */
 export const shopItems: ShopItem[] = [
   {
     id: "shop1",
@@ -66,8 +67,8 @@ export const shopItems: ShopItem[] = [
     category: "Jersey",
     priceTsh: 85000,
     priceUsd: 33,
-    tag: "Bestseller",
-    color: "#006B3C",
+    tag: "Champions Edition",
+    image: "/images/shop/home-kit.jpg",
   },
   {
     id: "shop2",
@@ -76,7 +77,7 @@ export const shopItems: ShopItem[] = [
     priceTsh: 85000,
     priceUsd: 33,
     tag: "New",
-    color: "#FFD100",
+    image: "/images/shop/away-kit.jpg",
   },
   {
     id: "shop3",
@@ -84,7 +85,7 @@ export const shopItems: ShopItem[] = [
     category: "Apparel",
     priceTsh: 35000,
     priceUsd: 14,
-    color: "#0B4F26",
+    image: "/images/shop/training.jpg",
   },
   {
     id: "shop4",
@@ -92,7 +93,7 @@ export const shopItems: ShopItem[] = [
     category: "Accessories",
     priceTsh: 25000,
     priceUsd: 10,
-    color: "#F0B300",
+    image: "/images/shop/scarf.jpg",
   },
   {
     id: "shop5",
@@ -100,7 +101,7 @@ export const shopItems: ShopItem[] = [
     category: "Accessories",
     priceTsh: 30000,
     priceUsd: 12,
-    color: "#121212",
+    image: "/images/shop/cap.jpg",
   },
   {
     id: "shop6",
@@ -108,6 +109,6 @@ export const shopItems: ShopItem[] = [
     category: "Accessories",
     priceTsh: 65000,
     priceUsd: 25,
-    color: "#1E1E1E",
+    image: "/images/shop/bag.jpg",
   },
 ];

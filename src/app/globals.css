@@ -29,6 +29,7 @@
   --color-yanga-muted: var(--yanga-muted);
   --font-display: var(--font-bebas);
   --font-body: var(--font-jakarta);
+  --breakpoint-xs: 420px;
 }
 
 * {

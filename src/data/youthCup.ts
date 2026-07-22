@@ -13,41 +13,45 @@ export interface BracketRound {
   matches: BracketMatch[];
 }
 
+/**
+ * Young Africa Sports Cup / Academy pathway events.
+ * Anchored to the real Sevilla FC World Club Alliance partnership (Feb 2026).
+ */
 export const youthSchedule = [
   {
     id: "s1",
-    date: "Aug 12–14",
-    title: "Group Stage · Zone A",
+    date: "Aug 2026",
+    title: "Academy Open Trials · Zone A",
     venue: "Chamazi Training Complex",
-    note: "U-15 & U-17 academies",
+    note: "U-15 & U-17 · Sevilla methodology clinics",
   },
   {
     id: "s2",
-    date: "Aug 16–18",
-    title: "Group Stage · Zone B",
+    date: "Aug 2026",
+    title: "Grassroots Festival · Zone B",
     venue: "Kariakoo Youth Grounds",
-    note: "Regional grassroots sides",
+    note: "Regional sides from Dar, Coast & Morogoro",
   },
   {
     id: "s3",
-    date: "Aug 20–21",
+    date: "Sep 2026",
     title: "Quarter-Finals",
     venue: "Benjamin Mkapa Annex",
     note: "Knockout begins",
   },
   {
     id: "s4",
-    date: "Aug 23",
+    date: "Sep 2026",
     title: "Semi-Finals",
     venue: "Benjamin Mkapa Stadium",
-    note: "National broadcast",
+    note: "National broadcast window",
   },
   {
     id: "s5",
-    date: "Aug 25",
+    date: "Sep 2026",
     title: "Grand Final",
     venue: "Benjamin Mkapa Stadium",
-    note: "Sevilla FC scouts present",
+    note: "Sevilla FC scouting panel present",
   },
 ];
 
@@ -120,16 +124,31 @@ export const bracketRounds: BracketRound[] = [
         id: "f1",
         teamA: "Yanga Academy U17",
         teamB: "Simba Youth",
-        scoreA: undefined,
-        scoreB: undefined,
       },
     ],
   },
 ];
 
 export const venues = [
-  "Benjamin Mkapa Stadium",
+  "Benjamin Mkapa Stadium (60,000)",
   "Chamazi Training Complex",
   "Kariakoo Youth Grounds",
   "National Stadium Annex",
 ];
+
+export const partnership = {
+  partner: "Sevilla FC",
+  program: "World Club Alliance Program",
+  signed: "February 2026",
+  presidents: {
+    yanga: "Eng. Hersi Ally Said",
+    sevilla: "José María del Nido Carrasco",
+  },
+  focus: [
+    "Coach education & technical development",
+    "Youth talent identification & pathway structuring",
+    "Club operations & football business expertise",
+  ],
+  image: "/images/youth/sevilla.jpg",
+  pitchImage: "/images/youth/academy-pitch.jpg",
+};

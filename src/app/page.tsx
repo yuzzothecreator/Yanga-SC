@@ -1,6 +1,7 @@
 import { MatchTicker } from "@/components/MatchTicker";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { StadiumStrip } from "@/components/StadiumStrip";
 import { FixturesDashboard } from "@/components/FixturesDashboard";
 import { YouthCup } from "@/components/YouthCup";
 import { Squad } from "@/components/Squad";
@@ -15,6 +16,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <StadiumStrip />
         <FixturesDashboard />
         <YouthCup />
         <Squad />

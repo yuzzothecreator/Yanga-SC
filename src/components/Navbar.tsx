@@ -54,13 +54,13 @@ export function Navbar() {
           : "bg-yanga-black/80 backdrop-blur-sm"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-6">
-        <a href="#home" className="group flex items-center gap-3">
-          <YangaLogo className="h-11 w-11 transition-transform duration-300 group-hover:scale-105" glow />
-          <div className="leading-tight">
-            <p className="font-display text-xl text-yanga-gold sm:text-2xl">Yanga SC</p>
-            <p className="hidden text-[10px] uppercase tracking-[0.2em] text-white/60 sm:block">
-              Young Africans
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        <a href="#home" className="group flex min-w-0 items-center gap-2 sm:gap-3">
+          <YangaLogo className="h-10 w-10 transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11" glow />
+          <div className="min-w-0 leading-tight">
+            <p className="font-display text-lg text-yanga-gold sm:text-2xl">Yanga SC</p>
+            <p className="hidden truncate text-[10px] uppercase tracking-[0.2em] text-white/60 sm:block">
+              Young Africans · Champions 25/26
             </p>
           </div>
         </a>

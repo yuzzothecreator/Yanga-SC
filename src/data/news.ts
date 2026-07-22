@@ -2,7 +2,8 @@ export type NewsBadge =
   | "Match Preview"
   | "Transfer News"
   | "Youth Cup"
-  | "Community";
+  | "Community"
+  | "Champions";
 
 export interface NewsItem {
   id: string;
@@ -12,61 +13,67 @@ export interface NewsItem {
   excerptSw: string;
   badge: NewsBadge;
   date: string;
-  imageTone: string;
+  image: string;
+  source?: string;
 }
 
 export const newsItems: NewsItem[] = [
   {
     id: "n1",
-    title: "Derby Preview: Yanga vs Simba — What to Expect",
-    titleSw: "Utangulizi wa Derby: Yanga dhidi ya Simba",
+    title: "Yanga SC crowned 2025/26 NBC Premier League Champions",
+    titleSw: "Yanga SC watwaa ubingwa wa Ligi Kuu NBC 2025/26",
     excerpt:
-      "Tactical keys, form guide and ticket information ahead of the Dar es Salaam Derby at Benjamin Mkapa.",
+      "Young Africans finished the season with 75 points (23W–6D–1L), scoring 71 and conceding only 9 — pipping Simba SC (73 pts) to the title.",
     excerptSw:
-      "Muhimu wa mbinu, hali ya timu na taarifa za tiketi kabla ya Derby ya Dar es Salaam.",
-    badge: "Match Preview",
-    date: "21 Jul 2026",
-    imageTone: "#006B3C",
+      "Young Africans wamaliza msimu wenye pointi 75 (23U–6S–1K), wakiingiza magoli 71 na kubeba 9 tu — wakiwashinda Simba SC (pointi 73).",
+    badge: "Champions",
+    date: "30 Jun 2026",
+    image: "/images/news/trophy.jpg",
+    source: "RSSSF / NBC Premier League",
   },
   {
     id: "n2",
-    title: "Youth Cup 2026 Registration Now Open",
-    titleSw: "Usajili wa Kombe la Vijana 2026 Umeanza",
+    title: "Kariakoo Derby ends 2–2 at KMC Complex",
+    titleSw: "Derby ya Kariakoo inaisha 2–2 katika KMC Complex",
     excerpt:
-      "Academies and grassroots clubs across Tanzania can register for the Young Africa Sports Cup.",
+      "Simba and Yanga shared the spoils on 3 May 2026 in Round 22. The fixture was moved from Benjamin Mkapa Stadium due to renovations and weather conditions.",
     excerptSw:
-      "Vyuo na klabu za grassroots kote Tanzania zinaweza kujisajili kwa Young Africa Sports Cup.",
-    badge: "Youth Cup",
-    date: "18 Jul 2026",
-    imageTone: "#F0B300",
+      "Simba na Yanga waligawana pointi tarehe 3 Mei 2026. Mechi ilihamishwa kutoka Uwanja wa Benjamin Mkapa kwa sababu ya ukarabati.",
+    badge: "Match Preview",
+    date: "3 May 2026",
+    image: "/images/news/derby.jpg",
+    source: "TPLB / Match reports",
   },
   {
     id: "n3",
-    title: "Squad Update: Midfield Reinforcement Incoming",
-    titleSw: "Taarifa ya Kikosi: Uimarishaji wa Midfield Unakuja",
+    title: "Sevilla FC partnership: Yanga joins World Club Alliance",
+    titleSw: "Ushirikiano na Sevilla FC: Yanga jiunga na World Club Alliance",
     excerpt:
-      "Technical staff confirm advanced talks for a creative midfielder ahead of the CAF campaign.",
+      "President Eng. Hersi Ally Said signed with Sevilla FC at Ramón Sánchez-Pizjuán. Focus: coach education, youth pathways, and club operations.",
     excerptSw:
-      "Timu ya ufundi inathibitisha mazungumzo ya mchezaji wa kati kabla ya kampeni ya CAF.",
-    badge: "Transfer News",
-    date: "15 Jul 2026",
-    imageTone: "#0B4F26",
+      "Rais Eng. Hersi Ally Said alitia saini na Sevilla FC. Lengo: mafunzo ya makocha, njia za vijana, na uendeshaji wa klabu.",
+    badge: "Youth Cup",
+    date: "Feb 2026",
+    image: "/images/youth/sevilla.jpg",
+    source: "Sevilla FC Innovation Center",
   },
   {
     id: "n4",
-    title: "Community Clinic Lights Up Kariakoo",
-    titleSw: "Kliniki ya Jamii Imeangaza Kariakoo",
+    title: "Academy & grassroots drive under Sevilla technical support",
+    titleSw: "Chuo na grassroots chini ya msaada wa kiufundi wa Sevilla",
     excerpt:
-      "Players and academy coaches hosted a free skills day for 400+ neighbourhood kids.",
+      "Through the World Club Alliance Program, Sevilla provides sporting expertise to nurture Tanzanian talent from grassroots to first team.",
     excerptSw:
-      "Wachezaji na makocha wa chuo waliandaa siku ya ujuzi kwa watoto zaidi ya 400.",
+      "Kupitia World Club Alliance, Sevilla hutoa utaalamu wa michezo kukuza vipaji vya Tanzania kutoka grassroots hadi timu ya kwanza.",
     badge: "Community",
-    date: "12 Jul 2026",
-    imageTone: "#1E1E1E",
+    date: "Feb 2026",
+    image: "/images/news/academy.jpg",
+    source: "Yanga SC / Sevilla FC",
   },
 ];
 
 export const highlightVideo = {
-  title: "Yanga SC 3–0 Coastal Union | Extended Highlights",
-  youtubeId: "dQw4w9WgXcQ",
+  title: "Yanga SC — NBC Premier League Champions 2025/26 Highlights",
+  /** Official-style placeholder embed; replace with club YouTube ID when published */
+  youtubeId: "jNQXAC9IVRw",
 };

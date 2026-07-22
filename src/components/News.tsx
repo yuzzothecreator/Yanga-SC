@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Play } from "lucide-react";
 import { highlightVideo, newsItems } from "@/data/news";
 import { useLanguage } from "@/context/LanguageContext";
@@ -9,37 +10,40 @@ const badgeColors: Record<string, string> = {
   "Transfer News": "bg-yanga-charcoal text-white",
   "Youth Cup": "bg-yanga-gold text-yanga-black",
   Community: "bg-yanga-green-deep text-white",
+  Champions: "bg-yanga-gold text-yanga-black",
 };
 
 export function News() {
   const { t, locale } = useLanguage();
 
   return (
-    <section id="news" className="scroll-mt-28 bg-white py-20">
-      <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <div className="mb-10 max-w-2xl">
+    <section id="news" className="scroll-mt-24 bg-white py-14 sm:scroll-mt-28 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 max-w-2xl sm:mb-10">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
             Media Centre
           </p>
-          <h2 className="font-display text-4xl text-yanga-black sm:text-5xl md:text-6xl">
+          <h2 className="font-display text-3xl text-yanga-black sm:text-5xl md:text-6xl">
             {t.news.title}
           </h2>
-          <p className="mt-3 text-yanga-muted">{t.news.subtitle}</p>
+          <p className="mt-3 text-sm text-yanga-muted sm:text-base">{t.news.subtitle}</p>
         </div>
 
-        <div className="mb-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mb-10 grid gap-4 sm:mb-14 sm:grid-cols-2 xl:grid-cols-4">
           {newsItems.map((item) => (
             <article
               key={item.id}
               className="group flex flex-col overflow-hidden border border-yanga-green/10 transition hover:-translate-y-1 hover:border-yanga-gold/40 hover:shadow-lg"
             >
-              <div
-                className="relative h-36 overflow-hidden"
-                style={{
-                  background: `linear-gradient(135deg, ${item.imageTone}, #121212)`,
-                }}
-              >
-                <div className="pattern-speed absolute inset-0 opacity-40" />
+              <div className="relative h-40 overflow-hidden sm:h-36">
+                <Image
+                  src={item.image}
+                  alt={locale === "sw" ? item.titleSw : item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
                 <span
                   className={`absolute left-3 top-3 rounded px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${badgeColors[item.badge]}`}
                 >
@@ -49,8 +53,9 @@ export function News() {
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-yanga-muted">
                   {item.date}
+                  {item.source ? ` · ${item.source}` : ""}
                 </p>
-                <h3 className="mt-2 font-display text-2xl leading-tight text-yanga-black">
+                <h3 className="mt-2 font-display text-xl leading-tight text-yanga-black sm:text-2xl">
                   {locale === "sw" ? item.titleSw : item.title}
                 </h3>
                 <p className="mt-2 flex-1 text-sm text-yanga-muted">
@@ -69,11 +74,11 @@ export function News() {
 
         <div className="overflow-hidden border border-yanga-green/15 bg-yanga-black text-white">
           <div className="grid lg:grid-cols-5">
-            <div className="flex flex-col justify-center p-6 lg:col-span-2 lg:p-8">
+            <div className="flex flex-col justify-center p-5 sm:p-6 lg:col-span-2 lg:p-8">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-yanga-gold">
                 YouTube
               </p>
-              <h3 className="mt-3 font-display text-3xl sm:text-4xl">
+              <h3 className="mt-3 font-display text-2xl sm:text-3xl md:text-4xl">
                 {t.news.videoTitle}
               </h3>
               <p className="mt-3 text-sm text-white/65">{highlightVideo.title}</p>
@@ -87,7 +92,7 @@ export function News() {
                 {t.news.watch}
               </a>
             </div>
-            <div className="relative aspect-video lg:col-span-3">
+            <div className="relative aspect-video w-full lg:col-span-3">
               <iframe
                 className="absolute inset-0 h-full w-full"
                 src={`https://www.youtube.com/embed/${highlightVideo.youtubeId}`}

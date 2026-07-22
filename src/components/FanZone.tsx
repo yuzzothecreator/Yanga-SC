@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Check, ShoppingBag, Star } from "lucide-react";
 import { membershipTiers, shopItems } from "@/data/shop";
 import { useLanguage } from "@/context/LanguageContext";
@@ -20,29 +21,29 @@ export function FanZone() {
   return (
     <section
       id="fan-zone"
-      className="scroll-mt-28 bg-yanga-surface py-20 pattern-geo"
+      className="scroll-mt-24 bg-yanga-surface py-14 pattern-geo sm:scroll-mt-28 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <div className="mb-12 max-w-2xl">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 max-w-2xl sm:mb-12">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
             Wananchi
           </p>
-          <h2 className="font-display text-4xl text-yanga-black sm:text-5xl md:text-6xl">
+          <h2 className="font-display text-3xl text-yanga-black sm:text-5xl md:text-6xl">
             {t.fanZone.title}
           </h2>
-          <p className="mt-3 text-yanga-muted">{t.fanZone.subtitle}</p>
+          <p className="mt-3 text-sm text-yanga-muted sm:text-base">{t.fanZone.subtitle}</p>
         </div>
 
-        <h3 className="mb-6 font-display text-3xl text-yanga-black">
+        <h3 className="mb-5 font-display text-2xl text-yanga-black sm:mb-6 sm:text-3xl">
           {t.fanZone.membership}
         </h3>
-        <div className="mb-16 grid gap-4 lg:grid-cols-3">
+        <div className="mb-12 grid gap-4 sm:mb-16 md:grid-cols-2 lg:grid-cols-3">
           {membershipTiers.map((tier) => (
             <article
               key={tier.id}
-              className={`relative flex flex-col border p-6 transition hover:-translate-y-1 ${
+              className={`relative flex flex-col border p-5 transition hover:-translate-y-1 sm:p-6 ${
                 tier.featured
-                  ? "border-yanga-gold bg-yanga-black text-white shadow-[0_0_30px_rgba(255,209,0,0.2)]"
+                  ? "border-yanga-gold bg-yanga-black text-white shadow-[0_0_30px_rgba(255,209,0,0.2)] md:col-span-2 lg:col-span-1"
                   : "border-yanga-green/15 bg-white"
               }`}
             >
@@ -58,7 +59,7 @@ export function FanZone() {
               >
                 {tierLabels[tier.key]}
               </p>
-              <p className="mt-3 font-display text-4xl">
+              <p className="mt-3 font-display text-3xl sm:text-4xl">
                 {formatTsh(tier.priceTsh)}
               </p>
               <p
@@ -98,23 +99,24 @@ export function FanZone() {
           ))}
         </div>
 
-        <h3 className="mb-6 font-display text-3xl text-yanga-black">
+        <h3 className="mb-5 font-display text-2xl text-yanga-black sm:mb-6 sm:text-3xl">
           {t.fanZone.shop}
         </h3>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3">
           {shopItems.map((item) => (
             <article
               key={item.id}
               className="group overflow-hidden border border-yanga-green/15 bg-white transition hover:-translate-y-1 hover:border-yanga-gold/40 hover:shadow-lg"
             >
-              <div
-                className="relative flex h-44 items-center justify-center overflow-hidden"
-                style={{
-                  background: `linear-gradient(145deg, ${item.color}, #121212)`,
-                }}
-              >
-                <div className="pattern-speed absolute inset-0 opacity-30" />
-                <div className="relative h-28 w-24 rotate-[-8deg] rounded-sm border border-white/20 bg-gradient-to-b from-white/20 to-black/30 shadow-xl transition duration-500 group-hover:rotate-0 group-hover:scale-105" />
+              <div className="relative h-44 overflow-hidden sm:h-48">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 {item.tag && (
                   <span className="absolute left-3 top-3 rounded bg-yanga-gold px-2 py-1 text-[10px] font-bold uppercase text-yanga-black">
                     {item.tag}
@@ -125,10 +127,10 @@ export function FanZone() {
                 <p className="text-[10px] font-bold uppercase tracking-wider text-yanga-muted">
                   {item.category}
                 </p>
-                <h4 className="mt-1 font-display text-2xl leading-none">
+                <h4 className="mt-1 font-display text-xl leading-none sm:text-2xl">
                   {item.name}
                 </h4>
-                <div className="mt-3 flex items-end justify-between gap-3">
+                <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
                   <div>
                     <p className="font-bold text-yanga-green">
                       {formatTsh(item.priceTsh)}

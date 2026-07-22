@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, MapPin, Ticket, ChevronDown, ChevronUp } from "lucide-react";
+import { Calendar, MapPin, Ticket, ChevronDown, ChevronUp, Trophy } from "lucide-react";
 import { upcomingMatches, recentResults } from "@/data/matches";
-import { standings } from "@/data/standings";
+import { seasonMeta, standings } from "@/data/standings";
 import { useLanguage } from "@/context/LanguageContext";
 import { useModal } from "@/context/ModalContext";
 
@@ -12,31 +12,40 @@ type Tab = "upcoming" | "results" | "standings";
 export function FixturesDashboard() {
   const { t } = useLanguage();
   const { openTicket } = useModal();
-  const [tab, setTab] = useState<Tab>("upcoming");
+  const [tab, setTab] = useState<Tab>("standings");
   const [expanded, setExpanded] = useState<string | null>(recentResults[0]?.id ?? null);
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: "upcoming", label: t.fixtures.upcoming },
-    { id: "results", label: t.fixtures.results },
     { id: "standings", label: t.fixtures.standings },
+    { id: "results", label: t.fixtures.results },
+    { id: "upcoming", label: t.fixtures.upcoming },
   ];
 
   return (
-    <section id="matches" className="relative scroll-mt-28 bg-yanga-surface py-20 pattern-geo">
-      <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <div className="mb-10 max-w-2xl">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
-            Match Centre
-          </p>
-          <h2 className="font-display text-4xl text-yanga-black sm:text-5xl md:text-6xl">
-            {t.fixtures.title}
-          </h2>
-          <p className="mt-3 text-yanga-muted">{t.fixtures.subtitle}</p>
+    <section
+      id="matches"
+      className="relative scroll-mt-24 bg-yanga-surface py-14 pattern-geo sm:scroll-mt-28 sm:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
+              Match Centre
+            </p>
+            <h2 className="font-display text-3xl text-yanga-black sm:text-5xl md:text-6xl">
+              {t.fixtures.title}
+            </h2>
+            <p className="mt-3 text-sm text-yanga-muted sm:text-base">{t.fixtures.subtitle}</p>
+          </div>
+          <div className="inline-flex items-center gap-2 self-start rounded-md border border-yanga-gold/40 bg-yanga-black px-3 py-2 text-xs font-bold uppercase tracking-wide text-yanga-gold sm:px-4">
+            <Trophy className="h-4 w-4 shrink-0" />
+            {seasonMeta.champions} · {seasonMeta.season}
+          </div>
         </div>
 
         <div
           role="tablist"
-          className="mb-8 flex flex-wrap gap-2 rounded-lg bg-yanga-black p-1.5"
+          className="mb-6 flex gap-1 overflow-x-auto rounded-lg bg-yanga-black p-1.5 scrollbar-thin sm:mb-8 sm:gap-2"
         >
           {tabs.map((item) => (
             <button
@@ -45,7 +54,7 @@ export function FixturesDashboard() {
               type="button"
               aria-selected={tab === item.id}
               onClick={() => setTab(item.id)}
-              className={`btn-press flex-1 rounded-md px-4 py-3 text-xs font-bold uppercase tracking-wide transition sm:text-sm ${
+              className={`btn-press min-w-[7.5rem] flex-1 rounded-md px-3 py-2.5 text-[10px] font-bold uppercase tracking-wide transition sm:min-w-0 sm:px-4 sm:py-3 sm:text-sm ${
                 tab === item.id
                   ? "bg-yanga-gold text-yanga-black shadow-[0_0_20px_rgba(255,209,0,0.25)]"
                   : "text-white/70 hover:text-white"
@@ -61,7 +70,7 @@ export function FixturesDashboard() {
             {upcomingMatches.map((match) => (
               <article
                 key={match.id}
-                className="group relative overflow-hidden border border-yanga-green/15 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-yanga-gold/40 hover:shadow-lg"
+                className="group relative overflow-hidden border border-yanga-green/15 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-yanga-gold/40 hover:shadow-lg sm:p-5"
               >
                 <div className="absolute inset-y-0 left-0 w-1 bg-yanga-green transition group-hover:bg-yanga-gold" />
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -74,40 +83,43 @@ export function FixturesDashboard() {
                     </span>
                   )}
                 </div>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="text-center">
-                    <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-yanga-green font-display text-lg text-yanga-gold">
+                <div className="flex items-center justify-between gap-2 sm:gap-3">
+                  <div className="min-w-0 flex-1 text-center">
+                    <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-yanga-green font-display text-sm text-yanga-gold sm:h-12 sm:w-12 sm:text-lg">
                       {match.homeShort}
                     </div>
-                    <p className="text-sm font-bold">{match.home}</p>
+                    <p className="truncate text-xs font-bold sm:text-sm">{match.home}</p>
                   </div>
-                  <div className="text-center">
-                    <p className="font-display text-2xl text-yanga-muted">VS</p>
-                    <p className="text-xs text-yanga-muted">
+                  <div className="shrink-0 text-center">
+                    <p className="font-display text-xl text-yanga-muted sm:text-2xl">VS</p>
+                    <p className="text-[10px] text-yanga-muted sm:text-xs">
                       {match.time} {t.common.eat}
                     </p>
                   </div>
-                  <div className="text-center">
-                    <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-yanga-charcoal font-display text-lg text-white">
+                  <div className="min-w-0 flex-1 text-center">
+                    <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-yanga-charcoal font-display text-sm text-white sm:h-12 sm:w-12 sm:text-lg">
                       {match.awayShort}
                     </div>
-                    <p className="text-sm font-bold">{match.away}</p>
+                    <p className="truncate text-xs font-bold sm:text-sm">{match.away}</p>
                   </div>
                 </div>
-                <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-yanga-muted">
+                <div className="mt-4 flex flex-col gap-2 text-xs text-yanga-muted sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-yanga-green" />
                     {match.date}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-yanga-green" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-yanga-green" />
                     {match.stadium}
                   </span>
                 </div>
+                {match.note && (
+                  <p className="mt-2 text-[11px] text-yanga-green">{match.note}</p>
+                )}
                 <button
                   type="button"
                   onClick={openTicket}
-                  className="btn-press mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-yanga-gold py-3 text-xs font-bold uppercase tracking-wide text-yanga-black hover:bg-yanga-gold-deep"
+                  className="btn-press mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-yanga-gold py-3 text-xs font-bold uppercase tracking-wide text-yanga-black hover:bg-yanga-gold-deep sm:mt-5"
                 >
                   <Ticket className="h-4 w-4" />
                   {t.fixtures.buyTicket}
@@ -131,26 +143,26 @@ export function FixturesDashboard() {
                 >
                   <button
                     type="button"
-                    className="flex w-full flex-col gap-3 p-5 text-left sm:flex-row sm:items-center sm:justify-between"
+                    className="flex w-full flex-col gap-3 p-4 text-left sm:flex-row sm:items-center sm:justify-between sm:p-5"
                     onClick={() => setExpanded(isOpen ? null : result.id)}
                   >
-                    <div className="flex flex-1 items-center justify-between gap-4 sm:justify-start sm:gap-8">
+                    <div className="flex flex-1 items-center justify-between gap-2 sm:justify-start sm:gap-6">
                       <div className="min-w-0 flex-1 text-right sm:text-left">
-                        <p className="truncate font-bold">{result.home}</p>
+                        <p className="truncate text-sm font-bold sm:text-base">{result.home}</p>
                       </div>
-                      <div className="flex items-center gap-2 font-display text-3xl">
+                      <div className="flex shrink-0 items-center gap-1.5 font-display text-2xl sm:gap-2 sm:text-3xl">
                         <span className="text-yanga-green">{result.homeScore}</span>
                         <span className="text-yanga-muted">–</span>
                         <span>{result.awayScore}</span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-bold">{result.away}</p>
+                        <p className="truncate text-sm font-bold sm:text-base">{result.away}</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between gap-3 sm:justify-end">
-                      <div className="text-xs text-yanga-muted">
+                      <div className="text-[11px] text-yanga-muted sm:text-xs">
                         <p>{result.date}</p>
-                        <p>{result.competition}</p>
+                        <p className="max-w-[220px] truncate">{result.competition}</p>
                       </div>
                       {isOpen ? (
                         <ChevronUp className="h-5 w-5 text-yanga-green" />
@@ -160,7 +172,7 @@ export function FixturesDashboard() {
                     </div>
                   </button>
                   {isOpen && (
-                    <div className="border-t border-yanga-green/10 bg-yanga-surface/80 px-5 py-4">
+                    <div className="border-t border-yanga-green/10 bg-yanga-surface/80 px-4 py-4 sm:px-5">
                       <p className="mb-2 text-xs font-bold uppercase tracking-wider text-yanga-green">
                         {t.fixtures.goalscorers}
                       </p>
@@ -170,7 +182,7 @@ export function FixturesDashboard() {
                       <p className="mb-3 text-xs font-bold uppercase tracking-wider text-yanga-green">
                         {t.fixtures.stats}
                       </p>
-                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                         {(
                           [
                             ["Possession", result.stats.possession, "%"],
@@ -223,74 +235,79 @@ export function FixturesDashboard() {
         )}
 
         {tab === "standings" && (
-          <div className="overflow-x-auto rounded-lg border border-yanga-green/15 bg-white shadow-sm scrollbar-thin">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-yanga-black text-white">
-                <tr>
-                  {[
-                    t.fixtures.pos,
-                    t.fixtures.club,
-                    t.fixtures.gp,
-                    t.fixtures.w,
-                    t.fixtures.d,
-                    t.fixtures.l,
-                    t.fixtures.gf,
-                    t.fixtures.ga,
-                    t.fixtures.gd,
-                    t.fixtures.pts,
-                  ].map((h) => (
-                    <th
-                      key={h}
-                      className="px-3 py-3 text-xs font-bold uppercase tracking-wider first:pl-5 last:pr-5"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {standings.map((row) => (
-                  <tr
-                    key={row.club}
-                    className={`border-t border-yanga-green/10 transition hover:bg-yanga-green/5 ${
-                      row.isYanga
-                        ? "bg-yanga-gold/15 font-semibold ring-1 ring-inset ring-yanga-gold/40"
-                        : ""
-                    }`}
-                  >
-                    <td className="px-3 py-3 first:pl-5">
-                      <span
-                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-                          row.rank <= 2
-                            ? "bg-yanga-green text-yanga-gold"
-                            : "bg-yanga-surface text-yanga-charcoal"
-                        }`}
+          <div>
+            <p className="mb-3 text-xs text-yanga-muted">{seasonMeta.source}</p>
+            <div className="overflow-x-auto rounded-lg border border-yanga-green/15 bg-white shadow-sm scrollbar-thin">
+              <table className="w-full min-w-[680px] text-left text-sm">
+                <thead className="bg-yanga-black text-white">
+                  <tr>
+                    {[
+                      t.fixtures.pos,
+                      t.fixtures.club,
+                      t.fixtures.gp,
+                      t.fixtures.w,
+                      t.fixtures.d,
+                      t.fixtures.l,
+                      t.fixtures.gf,
+                      t.fixtures.ga,
+                      t.fixtures.gd,
+                      t.fixtures.pts,
+                    ].map((h) => (
+                      <th
+                        key={h}
+                        className="px-2 py-3 text-[10px] font-bold uppercase tracking-wider first:pl-4 last:pr-4 sm:px-3 sm:text-xs sm:first:pl-5 sm:last:pr-5"
                       >
-                        {row.rank}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3">
-                      {row.club}
-                      {row.isYanga && (
-                        <span className="ml-2 rounded bg-yanga-green px-1.5 py-0.5 text-[9px] font-bold uppercase text-yanga-gold">
-                          YSC
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-3 py-3">{row.gp}</td>
-                    <td className="px-3 py-3">{row.w}</td>
-                    <td className="px-3 py-3">{row.d}</td>
-                    <td className="px-3 py-3">{row.l}</td>
-                    <td className="px-3 py-3">{row.gf}</td>
-                    <td className="px-3 py-3">{row.ga}</td>
-                    <td className="px-3 py-3">{row.gd}</td>
-                    <td className="px-3 py-3 pr-5 font-display text-xl text-yanga-green">
-                      {row.pts}
-                    </td>
+                        {h}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {standings.map((row) => (
+                    <tr
+                      key={row.club}
+                      className={`border-t border-yanga-green/10 transition hover:bg-yanga-green/5 ${
+                        row.isYanga
+                          ? "bg-yanga-gold/15 font-semibold ring-1 ring-inset ring-yanga-gold/40"
+                          : ""
+                      }`}
+                    >
+                      <td className="px-2 py-2.5 first:pl-4 sm:px-3 sm:py-3 sm:first:pl-5">
+                        <span
+                          className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                            row.rank === 1
+                              ? "bg-yanga-gold text-yanga-black"
+                              : row.rank <= 3
+                                ? "bg-yanga-green text-yanga-gold"
+                                : "bg-yanga-surface text-yanga-charcoal"
+                          }`}
+                        >
+                          {row.rank}
+                        </span>
+                      </td>
+                      <td className="px-2 py-2.5 text-xs sm:px-3 sm:py-3 sm:text-sm">
+                        {row.club}
+                        {row.isYanga && (
+                          <span className="ml-2 rounded bg-yanga-green px-1.5 py-0.5 text-[9px] font-bold uppercase text-yanga-gold">
+                            C
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.gp}</td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.w}</td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.d}</td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.l}</td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.gf}</td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.ga}</td>
+                      <td className="px-2 py-2.5 sm:px-3">{row.gd}</td>
+                      <td className="px-2 py-2.5 pr-4 font-display text-lg text-yanga-green sm:px-3 sm:pr-5 sm:text-xl">
+                        {row.pts}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>

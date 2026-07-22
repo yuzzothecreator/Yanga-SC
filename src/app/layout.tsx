@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Plus_Jakarta_Sans } from "next/font/google";
 import { AppProviders } from "@/components/AppProviders";
 import "./globals.css";
@@ -17,17 +17,25 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Yanga SC | Young Africans Sports Club & Young Africa Sports Cup",
+  title: "Yanga SC | NBC Premier League Champions 2025/26",
   description:
-    "Official portal of Young Africans Sports Club (Yanga SC) and the Young Africa Sports Cup in Dar es Salaam, Tanzania. Fixtures, squad, fan zone, and Youth Cup registration.",
+    "Official portal of Young Africans Sports Club (Yanga SC) — NBC Premier League Champions 2025/26 — and the Young Africa Sports Cup in Dar es Salaam, Tanzania.",
   keywords: [
     "Yanga SC",
     "Young Africans",
-    "Tanzanian Premier League",
+    "NBC Premier League",
+    "Champions 2025/26",
     "Young Africa Sports Cup",
     "Benjamin Mkapa Stadium",
     "Dar es Salaam",
+    "Sevilla FC partnership",
   ],
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#006B3C",
 };
 
 export default function RootLayout({
