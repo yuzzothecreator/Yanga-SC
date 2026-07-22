@@ -9,13 +9,14 @@ export interface Player {
   flag: string;
   goals: number;
   cleanSheets?: number;
-  image: string;
+  /** Local real portrait when available */
+  image?: string;
   age?: number;
 }
 
 /**
- * First-team squad 2025/26 — compiled from National Football Teams & FotMob.
- * Shirt numbers per FotMob public squad listing.
+ * First-team squad 2025/26.
+ * Portraits sourced from FotMob player images + Wikimedia (Okello).
  */
 export const players: Player[] = [
   {
@@ -28,7 +29,7 @@ export const players: Player[] = [
     goals: 0,
     cleanSheets: 18,
     age: 31,
-    image: "/images/players/gk.jpg",
+    image: "/images/players/real/diarra.png",
   },
   {
     id: "p2",
@@ -40,7 +41,7 @@ export const players: Player[] = [
     goals: 0,
     cleanSheets: 5,
     age: 27,
-    image: "/images/players/gk.jpg",
+    image: "/images/players/real/mshary.png",
   },
   {
     id: "p3",
@@ -52,7 +53,6 @@ export const players: Player[] = [
     goals: 0,
     cleanSheets: 3,
     age: 27,
-    image: "/images/players/gk.jpg",
   },
   {
     id: "p4",
@@ -63,7 +63,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 2,
     age: 30,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/mwamnyeto.png",
   },
   {
     id: "p5",
@@ -74,7 +74,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 1,
     age: 28,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/hamad.png",
   },
   {
     id: "p6",
@@ -85,7 +85,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 2,
     age: 25,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/job.png",
   },
   {
     id: "p7",
@@ -96,7 +96,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 1,
     age: 29,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/husseini.png",
   },
   {
     id: "p8",
@@ -107,7 +107,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 0,
     age: 26,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/mwenda.png",
   },
   {
     id: "p9",
@@ -118,7 +118,7 @@ export const players: Player[] = [
     flag: "🇨🇮",
     goals: 0,
     age: 29,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/yao.png",
   },
   {
     id: "p10",
@@ -129,7 +129,7 @@ export const players: Player[] = [
     flag: "🇨🇩",
     goals: 0,
     age: 26,
-    image: "/images/players/df.jpg",
+    image: "/images/players/real/boka.png",
   },
   {
     id: "p11",
@@ -140,7 +140,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 6,
     age: 30,
-    image: "/images/players/mf.jpg",
+    image: "/images/players/real/yahya.png",
   },
   {
     id: "p12",
@@ -151,7 +151,7 @@ export const players: Player[] = [
     flag: "🇨🇮",
     goals: 9,
     age: 29,
-    image: "/images/players/mf.jpg",
+    image: "/images/players/real/zouzoua.png",
   },
   {
     id: "p13",
@@ -162,7 +162,7 @@ export const players: Player[] = [
     flag: "🇰🇪",
     goals: 4,
     age: 32,
-    image: "/images/players/mf.jpg",
+    image: "/images/players/real/abuya.png",
   },
   {
     id: "p14",
@@ -173,7 +173,7 @@ export const players: Player[] = [
     flag: "🇺🇬",
     goals: 5,
     age: 26,
-    image: "/images/players/mf.jpg",
+    image: "/images/players/real/allan_okello.jpg",
   },
   {
     id: "p15",
@@ -184,7 +184,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 1,
     age: 36,
-    image: "/images/players/mf.jpg",
+    image: "/images/players/real/abubakar.png",
   },
   {
     id: "p16",
@@ -195,7 +195,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 2,
     age: 26,
-    image: "/images/players/mf.jpg",
+    image: "/images/players/real/andabwile.png",
   },
   {
     id: "p17",
@@ -206,7 +206,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 14,
     age: 22,
-    image: "/images/players/fw.jpg",
+    image: "/images/players/real/mzize.png",
   },
   {
     id: "p18",
@@ -217,7 +217,7 @@ export const players: Player[] = [
     flag: "🇿🇼",
     goals: 12,
     age: 29,
-    image: "/images/players/fw.jpg",
+    image: "/images/players/real/dube.png",
   },
   {
     id: "p19",
@@ -228,7 +228,7 @@ export const players: Player[] = [
     flag: "🇨🇩",
     goals: 10,
     age: 26,
-    image: "/images/players/fw.jpg",
+    image: "/images/players/real/maxi.png",
   },
   {
     id: "p20",
@@ -239,7 +239,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 7,
     age: 30,
-    image: "/images/players/fw.jpg",
+    image: "/images/players/real/mussa.png",
   },
   {
     id: "p21",
@@ -250,7 +250,7 @@ export const players: Player[] = [
     flag: "🇦🇴",
     goals: 8,
     age: 26,
-    image: "/images/players/fw.jpg",
+    image: "/images/players/real/depu.png",
   },
   {
     id: "p22",
@@ -261,7 +261,7 @@ export const players: Player[] = [
     flag: "🇹🇿",
     goals: 5,
     age: 23,
-    image: "/images/players/fw.jpg",
+    image: "/images/players/real/mwanengo.png",
   },
 ];
 

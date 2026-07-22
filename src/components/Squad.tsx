@@ -63,23 +63,53 @@ export function Squad() {
               key={player.id}
               className="group relative overflow-hidden border border-yanga-green/10 bg-yanga-surface transition hover:-translate-y-1 hover:border-yanga-gold/50 hover:shadow-xl"
             >
-              <div className="relative h-52 overflow-hidden sm:h-56">
-                <Image
-                  src={player.image}
-                  alt={`${player.name} — Yanga SC`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-yanga-black via-yanga-black/20 to-transparent" />
-                <span className="absolute left-3 top-3 font-display text-4xl text-yanga-gold/90 sm:text-5xl">
+              <div className="relative aspect-[3/4] overflow-hidden bg-yanga-black">
+                {player.image ? (
+                  <>
+                    {/* Soft blurred backdrop fills the frame */}
+                    <Image
+                      src={player.image}
+                      alt=""
+                      fill
+                      aria-hidden
+                      sizes="(max-width: 640px) 100vw, 25vw"
+                      className="scale-150 object-cover object-center opacity-40 blur-2xl"
+                    />
+                    {/* Clear portrait — full face, front angle */}
+                    <div className="absolute inset-0 flex items-center justify-center p-4 pt-6 sm:p-5 sm:pt-8">
+                      <div className="relative h-[78%] w-[78%] overflow-hidden rounded-full border-[3px] border-yanga-gold/80 shadow-[0_8px_32px_rgba(0,0,0,0.45)] ring-2 ring-yanga-green/40">
+                        <Image
+                          src={player.image}
+                          alt={`${player.name} — Yanga SC`}
+                          fill
+                          sizes="(max-width: 640px) 70vw, (max-width: 1024px) 35vw, 20vw"
+                          className="object-cover object-[center_15%] transition duration-500 group-hover:scale-110"
+                          quality={100}
+                          priority={false}
+                        />
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-yanga-green-deep to-yanga-black">
+                    <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-yanga-gold/70 bg-yanga-charcoal/80 font-display text-4xl text-yanga-gold">
+                      {player.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .slice(0, 2)
+                        .join("")}
+                    </div>
+                  </div>
+                )}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-yanga-black to-transparent" />
+                <span className="absolute left-3 top-3 z-10 font-display text-4xl text-yanga-gold drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] sm:text-5xl">
                   {String(player.number).padStart(2, "0")}
                 </span>
-                <span className="absolute right-3 top-3 rounded bg-black/55 px-2 py-1 text-xs font-bold text-white backdrop-blur">
+                <span className="absolute right-3 top-3 z-10 rounded bg-black/55 px-2 py-1 text-xs font-bold text-white backdrop-blur">
                   {player.position}
                 </span>
-                <div className="absolute inset-0 flex items-center justify-center bg-yanga-black/75 opacity-0 transition duration-300 group-hover:opacity-100">
-                  <span className="rounded-md border border-yanga-gold px-4 py-2 text-xs font-bold uppercase tracking-wider text-yanga-gold">
+                <div className="absolute inset-0 z-10 flex items-end justify-center pb-5 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <span className="rounded-md border border-yanga-gold bg-yanga-black/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-yanga-gold backdrop-blur-sm">
                     {t.squad.viewProfile}
                   </span>
                 </div>
