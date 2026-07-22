@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --yanga-green: #006b3c;
+  --yanga-green-deep: #0b4f26;
+  --yanga-green-light: #0a8f52;
+  --yanga-gold: #ffd100;
+  --yanga-gold-deep: #f0b300;
+  --yanga-black: #121212;
+  --yanga-charcoal: #1e1e1e;
+  --yanga-surface: #f8f9fa;
+  --yanga-white: #ffffff;
+  --yanga-muted: #6b7280;
+  --background: var(--yanga-surface);
+  --foreground: var(--yanga-black);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-yanga-green: var(--yanga-green);
+  --color-yanga-green-deep: var(--yanga-green-deep);
+  --color-yanga-green-light: var(--yanga-green-light);
+  --color-yanga-gold: var(--yanga-gold);
+  --color-yanga-gold-deep: var(--yanga-gold-deep);
+  --color-yanga-black: var(--yanga-black);
+  --color-yanga-charcoal: var(--yanga-charcoal);
+  --color-yanga-surface: var(--yanga-surface);
+  --color-yanga-muted: var(--yanga-muted);
+  --font-display: var(--font-bebas);
+  --font-body: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* African geometric motif */
+.pattern-geo {
+  background-image:
+    linear-gradient(135deg, rgba(0, 107, 60, 0.06) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(0, 107, 60, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(240, 179, 0, 0.05) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(240, 179, 0, 0.05) 25%, transparent 25%);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 0, 14px -14px, 0 14px;
+}
+
+.pattern-speed {
+  background-image: repeating-linear-gradient(
+    -18deg,
+    transparent,
+    transparent 18px,
+    rgba(255, 209, 0, 0.04) 18px,
+    rgba(255, 209, 0, 0.04) 20px
+  );
+}
+
+.glow-gold {
+  box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.35), 0 0 24px rgba(255, 209, 0, 0.25);
+}
+
+.glow-live {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 209, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 209, 0, 0);
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 28s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+@keyframes badge-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-badge {
+  animation: badge-bounce 2s ease-in-out infinite;
+}
+
+@keyframes stadium-pan {
+  0% {
+    transform: scale(1.08) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.14) translate(-1.5%, -1%);
+  }
+  100% {
+    transform: scale(1.08) translate(0, 0);
+  }
+}
+
+.animate-stadium {
+  animation: stadium-pan 22s ease-in-out infinite;
+}
+
+.btn-press {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-press:hover {
+  transform: translateY(-2px);
+}
+
+.btn-press:active {
+  transform: translateY(0);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--yanga-green);
+  border-radius: 999px;
+}
+
+/* Bracket connector lines */
+.bracket-line::after {
+  content: "";
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  width: 1rem;
+  height: 2px;
+  background: var(--yanga-gold);
+}
+
+@media (max-width: 1023px) {
+  .bracket-line::after {
+    display: none;
+  }
 }
