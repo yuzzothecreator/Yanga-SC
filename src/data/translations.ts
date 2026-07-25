@@ -23,12 +23,12 @@ export const translations = {
       at: "at",
     },
     hero: {
-      headline: "Daima Mbele, Nyuma Mwiko – The Heart of Tanzanian Football",
+      headline: "Daima Mbele, Nyuma Mwiko",
       subheadline:
-        "Official Portal of Young Africans Sports Club & The Young Africa Sports Cup. NBC Premier League Champions 2025/26.",
+        "Official portal of Young Africans Sports Club & the Young Africa Sports Cup. NBC Premier League Champions 2025/26.",
       ctaCup: "Explore Youth Cup 2026",
       ctaHighlights: "Latest Match Highlights",
-      badge: "NBC Champions 2025/26 · Benjamin Mkapa Stadium · Dar es Salaam",
+      badge: "Champions 2025/26",
     },
     fixtures: {
       title: "Scores & Fixtures",
@@ -187,12 +187,12 @@ export const translations = {
       at: "katika",
     },
     hero: {
-      headline: "Daima Mbele, Nyuma Mwiko – Moyo wa Soka la Tanzania",
+      headline: "Daima Mbele, Nyuma Mwiko",
       subheadline:
-        "Tovuti Rasmi ya Young Africans Sports Club na Young Africa Sports Cup. Mabingwa wa Ligi Kuu NBC 2025/26.",
+        "Tovuti rasmi ya Young Africans Sports Club na Young Africa Sports Cup. Mabingwa wa Ligi Kuu NBC 2025/26.",
       ctaCup: "Chunguza Kombe la Vijana 2026",
       ctaHighlights: "Makala ya Mechi za Hivi Karibuni",
-      badge: "Mabingwa NBC 2025/26 · Uwanja wa Benjamin Mkapa · Dar es Salaam",
+      badge: "Mabingwa 2025/26",
     },
     fixtures: {
       title: "Matokeo na Ratiba",

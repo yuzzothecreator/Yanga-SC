@@ -21,7 +21,7 @@ export function YangaLogo({
         src="/images/logos/clubs/yanga.png"
         alt="Young Africans SC emblem"
         fill
-        sizes="48px"
+        sizes="(max-width: 640px) 64px, 96px"
         className="relative object-contain drop-shadow-[0_0_10px_rgba(255,209,0,0.35)]"
         priority
       />
