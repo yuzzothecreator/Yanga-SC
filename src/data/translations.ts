@@ -37,7 +37,7 @@ export const translations = {
       results: "Recent Results",
       standings: "League Standings",
       buyTicket: "Buy Ticket",
-      goalscorers: "Goalscorers",
+      goalscorers: "Match summary",
       stats: "Match Stats",
       hideStats: "Hide Stats",
       showStats: "Show Stats",
@@ -58,6 +58,7 @@ export const translations = {
         "Annual youth & regional tournament discovering the next generation of Tanzanian talent.",
       schedule: "Academy & Grassroots Schedule",
       bracket: "Knockout Bracket",
+      bracketNote: "Illustrative 2026 pathway — draw confirmed after open trials",
       register: "Register Your Team",
       prizePool: "Prize Pool",
       venues: "Venues",
@@ -82,6 +83,9 @@ export const translations = {
       goals: "Goals",
       cleanSheets: "Clean Sheets",
       viewProfile: "View Profile",
+      profileToast: "Player profile pages launching with the full media kit.",
+      eyebrow: "First Team",
+      squadNo: "Squad No.",
     },
     fanZone: {
       title: "Fan Zone, Membership & Shop",
@@ -90,6 +94,9 @@ export const translations = {
       shop: "Official Shop 2025/26",
       join: "Join Now",
       addToCart: "Add to Cart",
+      joinToast: "Membership interest noted — Wananchi desk will follow up.",
+      cartToast: "Added to your interest list — shop checkout coming soon.",
+      popular: "Popular",
       standard: "Standard",
       gold: "Gold",
       vip: "VIP",
@@ -102,6 +109,8 @@ export const translations = {
       readMore: "Read More",
       videoTitle: "Match Highlights & Press Conferences",
       videoCredit: "Broadcast highlights via Azam TV",
+      articleToast: "Full article archive coming soon — follow Azam TV for live coverage.",
+      eyebrow: "Media Centre",
     },
     footer: {
       about:
@@ -115,6 +124,22 @@ export const translations = {
       terms: "Terms of Use",
       copyright: "© 2026 Young Africans Sports Club. All rights reserved.",
       address: "Benjamin Mkapa Stadium, Dar es Salaam, Tanzania",
+      phone: "+255 22 286 0077",
+      email: "fans@yangasc.co.tz",
+    },
+    sections: {
+      matchCentre: "Match Centre",
+      tournamentHub: "Tournament Hub",
+      wananchi: "Wananchi",
+    },
+    legal: {
+      privacyTitle: "Privacy Policy",
+      privacyBody:
+        "Young Africans Sports Club collects contact details you submit for tickets, membership, and Youth Cup registration solely to process those requests. We do not sell personal data. Demo submissions on this portal are stored only in your browser session and are not sent to a live backend.",
+      termsTitle: "Terms of Use",
+      termsBody:
+        "This portal is an official-style digital experience for Yanga SC fans. Match data is compiled from public competition sources (including RSSSF and NBC Premier League reports). Merchandising and ticket flows are demonstration requests until linked to live club systems. Club marks remain property of Young Africans Sports Club.",
+      backHome: "Back to home",
     },
     modals: {
       ticketTitle: "Buy Match Tickets",
@@ -176,7 +201,7 @@ export const translations = {
       results: "Matokeo ya Hivi Karibuni",
       standings: "Jedwali la Ligi",
       buyTicket: "Nunua Tiketi",
-      goalscorers: "Wafunga Magoli",
+      goalscorers: "Muhtasari wa Mechi",
       stats: "Takwimu za Mechi",
       hideStats: "Ficha Takwimu",
       showStats: "Onyesha Takwimu",
@@ -197,6 +222,7 @@ export const translations = {
         "Kombe la kila mwaka la vijana na mikoa linalogundua vipaji vipya vya Tanzania.",
       schedule: "Ratiba ya Chuo na Grassroots",
       bracket: "Jedwali la Knockout",
+      bracketNote: "Njia ya mfano 2026 — droo itathibitishwa baada ya majaribio",
       register: "Sajili Timu Yako",
       prizePool: "Zawadi",
       venues: "Viwanja",
@@ -221,6 +247,9 @@ export const translations = {
       goals: "Magoli",
       cleanSheets: "Mechi Bila Kubeba",
       viewProfile: "Angalia Wasifu",
+      profileToast: "Kurasa za wasifu wa wachezaji zinakuja na media kit kamili.",
+      eyebrow: "Timu ya Kwanza",
+      squadNo: "Namba",
     },
     fanZone: {
       title: "Eneo la Mashabiki, Uanachama na Duka",
@@ -229,6 +258,9 @@ export const translations = {
       shop: "Duka Rasmi 2025/26",
       join: "Jiunge Sasa",
       addToCart: "Ongeza Kwenye Kikapu",
+      joinToast: "Nia ya uanachama imepokelewa — dawati la Wananchi litafuata.",
+      cartToast: "Imeongezwa kwenye orodha ya nia — malipo yatakuja hivi karibuni.",
+      popular: "Maarufu",
       standard: "Kawaida",
       gold: "Dhahabu",
       vip: "VIP",
@@ -241,6 +273,8 @@ export const translations = {
       readMore: "Soma Zaidi",
       videoTitle: "Makala ya Mechi na Mikutano ya Waandishi",
       videoCredit: "Makala ya matangazo kupitia Azam TV",
+      articleToast: "Hifadhi kamili ya makala inakuja — fuata Azam TV kwa matangazo.",
+      eyebrow: "Kituo cha Habari",
     },
     footer: {
       about:
@@ -254,6 +288,22 @@ export const translations = {
       terms: "Masharti ya Matumizi",
       copyright: "© 2026 Young Africans Sports Club. Haki zote zimehifadhiwa.",
       address: "Uwanja wa Benjamin Mkapa, Dar es Salaam, Tanzania",
+      phone: "+255 22 286 0077",
+      email: "fans@yangasc.co.tz",
+    },
+    sections: {
+      matchCentre: "Kituo cha Mechi",
+      tournamentHub: "Kituo cha Kombe",
+      wananchi: "Wananchi",
+    },
+    legal: {
+      privacyTitle: "Sera ya Faragha",
+      privacyBody:
+        "Young Africans Sports Club hukusanya maelezo unayowasilisha kwa tiketi, uanachama, na usajili wa Kombe la Vijana ili kushughulikia maombi hayo tu. Hatuuzi data binafsi. Maombi ya onyesho kwenye tovuti hii yanabaki kwenye kivinjari chako na hayatumwi kwa seva hai.",
+      termsTitle: "Masharti ya Matumizi",
+      termsBody:
+        "Tovuti hii ni uzoefu wa kidijitali kwa mashabiki wa Yanga SC. Data ya mechi inatokana na vyanzo vya umma (pamoja na RSSSF na ripoti za Ligi Kuu NBC). Biashara na tiketi ni maombi ya onyesho hadi yaunganishwe na mifumo hai ya klabu. Alama za klabu ni mali ya Young Africans Sports Club.",
+      backHome: "Rudi nyumbani",
     },
     modals: {
       ticketTitle: "Nunua Tiketi za Mechi",

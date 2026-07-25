@@ -54,7 +54,7 @@ export function Hero() {
               {t.hero.ctaCup}
             </a>
             <a
-              href="#news"
+              href="#highlights"
               className="btn-press inline-flex items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-sm hover:border-yanga-gold hover:text-yanga-gold sm:px-6 sm:text-sm"
             >
               <Play className="h-4 w-4 shrink-0 fill-current" />

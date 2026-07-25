@@ -48,7 +48,7 @@ const socials = [
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/watch?v=G5GkNTdv_xY",
+    href: "https://www.youtube.com/@azamtvtz",
     path: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z",
   },
 ];
@@ -134,11 +134,15 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-yanga-gold" />
-              +255 22 000 0000
+              <a href={`tel:${t.footer.phone.replace(/\s/g, "")}`} className="hover:text-yanga-gold">
+                {t.footer.phone}
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-yanga-gold" />
-              fans@yangasc.co.tz
+              <a href={`mailto:${t.footer.email}`} className="hover:text-yanga-gold">
+                {t.footer.email}
+              </a>
             </li>
           </ul>
         </div>
@@ -149,12 +153,12 @@ export function Footer() {
           </h4>
           <ul className="space-y-2 text-sm text-white/70">
             <li>
-              <a href="#" className="hover:text-yanga-gold">
+              <a href="/privacy" className="hover:text-yanga-gold">
                 {t.footer.privacy}
               </a>
             </li>
             <li>
-              <a href="#" className="hover:text-yanga-gold">
+              <a href="/terms" className="hover:text-yanga-gold">
                 {t.footer.terms}
               </a>
             </li>

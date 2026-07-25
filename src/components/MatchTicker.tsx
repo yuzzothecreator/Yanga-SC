@@ -13,7 +13,9 @@ export function MatchTicker() {
       key={i}
       className="mx-5 inline-flex items-center gap-2 whitespace-nowrap sm:mx-8 sm:gap-3"
     >
-      <span className="glow-live inline-flex h-2 w-2 shrink-0 rounded-full bg-yanga-gold" />
+      <span className="rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[9px] font-bold tracking-widest text-white sm:text-[10px]">
+        FT
+      </span>
       <span className="rounded bg-yanga-gold px-2 py-0.5 text-[9px] font-bold tracking-widest text-yanga-black sm:text-[10px]">
         {label}
       </span>
@@ -25,7 +27,7 @@ export function MatchTicker() {
         <strong className="text-white">{featuredMatch.away}</strong>
         <span className="text-white/70">
           {" "}
-          ({t.ticker.derby}) | {featuredMatch.stadium}
+          ({t.ticker.derby}) · {t.ticker.result} | {featuredMatch.stadium}
         </span>
       </span>
       <span className="text-[11px] text-yanga-gold/80 sm:text-sm">

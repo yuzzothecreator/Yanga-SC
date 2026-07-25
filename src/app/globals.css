@@ -154,6 +154,20 @@ h4,
   animation: stadium-pan 22s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-stadium,
+  .animate-badge,
+  .animate-fade-up,
+  .glow-live {
+    animation: none !important;
+  }
+
+  .btn-press:hover {
+    transform: none;
+  }
+}
+
 .btn-press {
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }

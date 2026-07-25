@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -29,6 +30,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const toggleLocale = useCallback(() => {
     setLocale((prev) => (prev === "en" ? "sw" : "en"));
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "sw" ? "sw" : "en";
+  }, [locale]);
 
   const value = useMemo(
     () => ({

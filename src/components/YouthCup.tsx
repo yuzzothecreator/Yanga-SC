@@ -80,7 +80,7 @@ export function YouthCup() {
         <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-gold">
-              Tournament Hub
+              {t.sections.tournamentHub}
             </p>
             <h2 className="font-display text-3xl text-yanga-gold sm:text-5xl md:text-6xl">
               {t.youthCup.title}
@@ -215,9 +215,10 @@ export function YouthCup() {
         </div>
 
         <div>
-          <h3 className="mb-6 font-display text-2xl text-white sm:text-3xl">
+          <h3 className="mb-2 font-display text-2xl text-white sm:text-3xl">
             {t.youthCup.bracket}
           </h3>
+          <p className="mb-6 text-sm text-white/55">{t.youthCup.bracketNote}</p>
           <div className="overflow-x-auto pb-4 scrollbar-thin">
             <div className="flex min-w-[860px] items-stretch justify-between gap-6 sm:gap-8">
               {bracketRounds.map((round) => (

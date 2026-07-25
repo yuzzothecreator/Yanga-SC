@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { X } from "lucide-react";
 import { upcomingMatches } from "@/data/matches";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,40 +24,68 @@ function ModalShell({
   onClose: () => void;
   children: ReactNode;
 }) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      previous?.focus?.();
     };
   }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-4">
-      <button
-        type="button"
+      <div
         className="absolute inset-0 bg-yanga-black/80 backdrop-blur-sm"
-        aria-label="Close modal backdrop"
+        aria-hidden
         onClick={onClose}
       />
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="modal-title"
+        aria-labelledby={titleId}
         className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto border border-yanga-gold/30 bg-white shadow-2xl sm:rounded-lg"
       >
         <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-yanga-green/10 bg-yanga-black px-5 py-4 text-white">
           <div>
-            <h2 id="modal-title" className="font-display text-2xl text-yanga-gold">
+            <h2 id={titleId} className="font-display text-2xl text-yanga-gold">
               {title}
             </h2>
             <p className="mt-1 text-sm text-white/60">{subtitle}</p>
           </div>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             className="rounded-md border border-white/15 p-2 hover:border-yanga-gold hover:text-yanga-gold"
@@ -125,13 +160,25 @@ export function TicketModal() {
             </select>
           </Field>
           <Field label={t.modals.name}>
-            <input className={inputClass} required name="name" />
+            <input className={inputClass} required name="name" autoComplete="name" />
           </Field>
           <Field label={t.modals.email}>
-            <input className={inputClass} required type="email" name="email" />
+            <input
+              className={inputClass}
+              required
+              type="email"
+              name="email"
+              autoComplete="email"
+            />
           </Field>
           <Field label={t.modals.phone}>
-            <input className={inputClass} required type="tel" name="phone" />
+            <input
+              className={inputClass}
+              required
+              type="tel"
+              name="phone"
+              autoComplete="tel"
+            />
           </Field>
           <Field label={t.modals.tickets}>
             <input
@@ -190,13 +237,25 @@ export function RegisterModal() {
             <input className={inputClass} required name="team" />
           </Field>
           <Field label={t.modals.name}>
-            <input className={inputClass} required name="contact" />
+            <input className={inputClass} required name="contact" autoComplete="name" />
           </Field>
           <Field label={t.modals.email}>
-            <input className={inputClass} required type="email" name="email" />
+            <input
+              className={inputClass}
+              required
+              type="email"
+              name="email"
+              autoComplete="email"
+            />
           </Field>
           <Field label={t.modals.phone}>
-            <input className={inputClass} required type="tel" name="phone" />
+            <input
+              className={inputClass}
+              required
+              type="tel"
+              name="phone"
+              autoComplete="tel"
+            />
           </Field>
           <Field label={t.modals.category}>
             <select className={inputClass} required defaultValue="U-17">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { highlightVideo, newsItems } from "@/data/news";
 import { useLanguage } from "@/context/LanguageContext";
+import { useToast } from "@/context/ToastContext";
 
 const badgeColors: Record<string, string> = {
   "Match Preview": "bg-yanga-green text-yanga-gold",
@@ -15,13 +16,14 @@ const badgeColors: Record<string, string> = {
 
 export function News() {
   const { t, locale } = useLanguage();
+  const { showToast } = useToast();
 
   return (
     <section id="news" className="scroll-mt-24 bg-white py-14 sm:scroll-mt-28 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 max-w-2xl sm:mb-10">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
-            Media Centre
+            {t.news.eyebrow}
           </p>
           <h2 className="font-display text-3xl text-yanga-black sm:text-5xl md:text-6xl">
             {t.news.title}
@@ -63,6 +65,7 @@ export function News() {
                 </p>
                 <button
                   type="button"
+                  onClick={() => showToast(t.news.articleToast)}
                   className="btn-press mt-4 self-start text-xs font-bold uppercase tracking-wide text-yanga-green underline-offset-4 hover:text-yanga-gold hover:underline"
                 >
                   {t.news.readMore}
@@ -72,7 +75,10 @@ export function News() {
           ))}
         </div>
 
-        <div className="overflow-hidden border border-yanga-green/15 bg-yanga-black text-white">
+        <div
+          id="highlights"
+          className="scroll-mt-28 overflow-hidden border border-yanga-green/15 bg-yanga-black text-white"
+        >
           <div className="grid lg:grid-cols-5">
             <div className="flex flex-col justify-center p-5 sm:p-6 lg:col-span-2 lg:p-8">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-yanga-gold">

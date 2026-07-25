@@ -4,11 +4,13 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { players, squadMeta, type Position } from "@/data/players";
 import { useLanguage } from "@/context/LanguageContext";
+import { useToast } from "@/context/ToastContext";
 
 type Filter = "ALL" | Position;
 
 export function Squad() {
   const { t } = useLanguage();
+  const { showToast } = useToast();
   const [filter, setFilter] = useState<Filter>("ALL");
 
   const filters: { id: Filter; label: string }[] = [
@@ -30,7 +32,7 @@ export function Squad() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 max-w-2xl sm:mb-10">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
-            First Team · {squadMeta.season}
+            {t.squad.eyebrow} · {squadMeta.season}
           </p>
           <h2 className="font-display text-3xl text-yanga-black sm:text-5xl md:text-6xl">
             {t.squad.title}
@@ -109,9 +111,15 @@ export function Squad() {
                   {player.position}
                 </span>
                 <div className="absolute inset-0 z-10 flex items-end justify-center pb-5 opacity-0 transition duration-300 group-hover:opacity-100">
-                  <span className="rounded-md border border-yanga-gold bg-yanga-black/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-yanga-gold backdrop-blur-sm">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      showToast(`${player.name}: ${t.squad.profileToast}`)
+                    }
+                    className="rounded-md border border-yanga-gold bg-yanga-black/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-yanga-gold backdrop-blur-sm"
+                  >
                     {t.squad.viewProfile}
-                  </span>
+                  </button>
                 </div>
               </div>
               <div className="p-3 sm:p-4">
@@ -143,7 +151,7 @@ export function Squad() {
                   )}
                   <div>
                     <p className="font-bold text-yanga-gold">#{player.number}</p>
-                    <p className="text-yanga-muted">Squad No.</p>
+                    <p className="text-yanga-muted">{t.squad.squadNo}</p>
                   </div>
                 </div>
               </div>

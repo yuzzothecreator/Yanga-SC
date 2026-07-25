@@ -115,7 +115,11 @@ export const recentResults: Result[] = [
     status: "finished",
     homeScore: 0,
     awayScore: 3,
-    scorers: ["Yanga SC sealed the title run — 75 points, Champions"],
+    scorers: [
+      "Prince Dube",
+      "Maxi Nzengeli",
+      "Clement Mzize — title sealed (75 pts)",
+    ],
     stats: {
       possession: [38, 62],
       shots: [6, 16],
@@ -136,7 +140,7 @@ export const recentResults: Result[] = [
     status: "finished",
     homeScore: 3,
     awayScore: 0,
-    scorers: ["Yanga 3–0 TRA United"],
+    scorers: ["Yanga 3–0 TRA United — Mkapa fortress"],
     stats: {
       possession: [61, 39],
       shots: [17, 5],
@@ -157,7 +161,7 @@ export const recentResults: Result[] = [
     status: "finished",
     homeScore: 3,
     awayScore: 0,
-    scorers: ["Yanga 3–0 Azam FC"],
+    scorers: ["Yanga 3–0 Azam FC — title-run statement"],
     stats: {
       possession: [55, 45],
       shots: [14, 8],

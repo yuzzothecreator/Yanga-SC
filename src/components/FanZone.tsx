@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Check, ShoppingBag, Star } from "lucide-react";
 import { membershipTiers, shopItems } from "@/data/shop";
 import { useLanguage } from "@/context/LanguageContext";
+import { useToast } from "@/context/ToastContext";
 
 function formatTsh(value: number) {
   return `TSh ${value.toLocaleString()}`;
@@ -11,6 +12,7 @@ function formatTsh(value: number) {
 
 export function FanZone() {
   const { t } = useLanguage();
+  const { showToast } = useToast();
 
   const tierLabels = {
     standard: t.fanZone.standard,
@@ -26,7 +28,7 @@ export function FanZone() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-2xl sm:mb-12">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-yanga-green">
-            Wananchi
+            {t.sections.wananchi}
           </p>
           <h2 className="font-display text-3xl text-yanga-black sm:text-5xl md:text-6xl">
             {t.fanZone.title}
@@ -49,7 +51,7 @@ export function FanZone() {
             >
               {tier.featured && (
                 <span className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded bg-yanga-gold px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-yanga-black">
-                  <Star className="h-3 w-3 fill-current" /> Popular
+                  <Star className="h-3 w-3 fill-current" /> {t.fanZone.popular}
                 </span>
               )}
               <p
@@ -87,6 +89,7 @@ export function FanZone() {
               </ul>
               <button
                 type="button"
+                onClick={() => showToast(t.fanZone.joinToast)}
                 className={`btn-press mt-6 w-full rounded-md py-3 text-xs font-bold uppercase tracking-wide ${
                   tier.featured
                     ? "bg-yanga-gold text-yanga-black hover:bg-yanga-gold-deep"
@@ -147,6 +150,9 @@ export function FanZone() {
                   </div>
                   <button
                     type="button"
+                    onClick={() =>
+                      showToast(`${item.name}: ${t.fanZone.cartToast}`)
+                    }
                     className="btn-press inline-flex items-center gap-1.5 rounded-md bg-yanga-black px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-white hover:bg-yanga-green"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" />
