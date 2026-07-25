@@ -118,12 +118,12 @@ export function FanZone() {
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className={`transition duration-500 group-hover:scale-105 ${
-                    item.category === "Official Kit"
+                    item.category === "Official Kit" || item.category === "Accessories"
                       ? "object-contain p-3"
                       : "object-cover"
                   }`}
                 />
-                {item.category !== "Official Kit" && (
+                {item.category !== "Official Kit" && item.category !== "Accessories" && (
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 )}
                 {item.tag && (
