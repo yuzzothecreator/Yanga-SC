@@ -2,6 +2,8 @@
 
 Modern full-stack web application for **Young Africans Sports Club (Yanga SC)** and the national **Young Africa Sports Cup** tournament in Dar es Salaam, Tanzania.
 
+**Repository:** [github.com/yuzzothecreator/Yanga-SC](https://github.com/yuzzothecreator/Yanga-SC)
+
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19**
@@ -13,13 +15,14 @@ Modern full-stack web application for **Young Africans Sports Club (Yanga SC)** 
 
 - Match ticker (Dar es Salaam Derby banner)
 - Sticky navigation + mobile hamburger menu
-- Full-bleed hero with brand-first messaging
+- Full-bleed hero with brand-first messaging (Benjamin Mkapa Stadium imagery)
 - Fixtures / Results / Standings tabbed dashboard
 - Youth Cup hub with schedule, knockout bracket, prize pool & Sevilla FC partnership
 - Filterable first-team squad cards
 - Wananchi membership tiers + official shop (TSh / USD)
 - News grid + embedded YouTube highlights
 - Ticket booking & Youth Cup registration modals
+- Privacy and Terms pages
 
 ## Getting started
 
