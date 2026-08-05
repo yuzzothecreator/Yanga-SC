@@ -44,6 +44,10 @@ export const metadata: Metadata = {
     description:
       "Official Young Africans SC portal — Daima Mbele, Nyuma Mwiko.",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
