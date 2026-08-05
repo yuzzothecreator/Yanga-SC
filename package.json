@@ -2,6 +2,7 @@
   "name": "yanga",
   "version": "0.1.0",
   "private": true,
+  "description": "Young Africans SC (Yanga) club portal — Next.js bilingual EN/SW site",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
