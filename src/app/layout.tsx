@@ -30,6 +30,20 @@ export const metadata: Metadata = {
     "Dar es Salaam",
     "Sevilla FC partnership",
   ],
+  openGraph: {
+    title: "Yanga SC | NBC Premier League Champions 2025/26",
+    description:
+      "Young Africans Sports Club portal — fixtures, Youth Cup, squad, and Wananchi shop.",
+    type: "website",
+    locale: "en_TZ",
+    siteName: "Yanga SC",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yanga SC | Champions 2025/26",
+    description:
+      "Official Young Africans SC portal — Daima Mbele, Nyuma Mwiko.",
+  },
 };
 
 export const viewport: Viewport = {
